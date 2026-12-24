@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Appointment Detail</h2>
+    {% if appt %}
+    <table>
+        <tr><th>ID</th><td>{{ appt['id'] }}</td></tr>
+        <tr><th>Patient</th><td>{{ appt['patient_name'] }}</td></tr>
+        <tr><th>Doctor</th><td>{{ appt['doctor_name'] }}</td></tr>
+        <tr><th>Date</th><td>{{ appt['date'] }}</td></tr>
+        <tr><th>Reason</th><td>{{ appt['reason'] }}</td></tr>
+        <tr><th>Status</th><td>{{ appt['status'] }}</td></tr>
+    </table>
+    {% else %}
+    <p>Appointment not found.</p>
+    {% endif %}
+</div>
+{% endblock %}

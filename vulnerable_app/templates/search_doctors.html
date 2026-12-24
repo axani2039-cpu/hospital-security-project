@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Search Doctors by Specialty</h2>
+    <form method="POST">
+        <label>Specialty</label>
+        <input type="text" name="specialty" value="{{ specialty }}" placeholder="e.g. Cardiology">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if results %}
+    <table>
+        <tr><th>Name</th><th>Specialty</th></tr>
+        {% for r in results %}
+        <tr><td>{{ r['name'] }}</td><td>{{ r['specialty'] }}</td></tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</div>
+{% endblock %}

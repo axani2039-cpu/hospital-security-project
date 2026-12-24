@@ -1,0 +1,25 @@
+﻿# Python virtual environments & caches
+venv/
+vulnerable_app/venv/
+secure_app/venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# SQLite journals & temp files
+*.sqlite3-journal
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Environment & secrets
+.env
+*.local
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

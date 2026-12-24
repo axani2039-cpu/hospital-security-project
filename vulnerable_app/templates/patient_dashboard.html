@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>My Appointments</h2>
+    <table>
+        <tr><th>ID</th><th>Date</th><th>Reason</th><th>Status</th><th></th></tr>
+        {% for a in appointments %}
+        <tr>
+            <td>{{ a['id'] }}</td>
+            <td>{{ a['date'] }}</td>
+            <td>{{ a['reason'] }}</td>
+            <td><span class="badge">{{ a['status'] }}</span></td>
+            <td><a href="{{ url_for('appointment_detail', appointment_id=a['id']) }}">View</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No appointments yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h2>Book a New Appointment</h2>
+    <form method="POST" action="{{ url_for('book_appointment') }}">
+        <label>Doctor</label>
+        <select name="doctor_id" required>
+            {% for d in doctors %}
+            <option value="{{ d['id'] }}">{{ d['name'] }} — {{ d['specialty'] }}</option>
+            {% endfor %}
+        </select>
+        <label>Preferred date</label>
+        <input type="date" name="date" required>
+        <label>Reason for visit</label>
+        <textarea name="reason" rows="3"></textarea>
+        <button type="submit">Book Appointment</button>
+    </form>
+    <p><a href="{{ url_for('search_doctors') }}">Search doctors by specialty</a></p>
+</div>
+{% endblock %}

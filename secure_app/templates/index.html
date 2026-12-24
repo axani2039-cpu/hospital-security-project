@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Welcome to City Hospital</h2>
+    <p>Book appointments with our doctors online. Please <a href="{{ url_for('login') }}">login</a>
+       or <a href="{{ url_for('register') }}">register</a> as a patient to get started.</p>
+</div>
+{% endblock %}
